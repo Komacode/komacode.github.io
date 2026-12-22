@@ -1,0 +1,81 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url(assets/schibsted-grotesk.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --tinta: #14202b;
+  --marino: #0f3a5f;
+  --azul: #1b659f;
+  --apagado: #4c5d6b;
+  --linea: #d3dde5;
+  --cielo: #eaf3f9;
+  --lateral: 13rem;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+  background: #fff;
+  color: var(--tinta);
+  font: 400 1.0625rem/1.6 "Schibsted Grotesk", system-ui, sans-serif;
+}
+
+a { color: var(--azul); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--marino); text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 2px; }
+
+.saltar { position: absolute; left: -999rem; }
+.saltar:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; }
+
+h1, h2, h3 { color: var(--marino); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; }
+h2 { font-size: 1.375rem; font-weight: 650; letter-spacing: -.01em; }
+h3 { font-size: 1.0625rem; font-weight: 650; }
+
+.portada { padding: clamp(2.5rem, 9vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem); }
+.puesto { margin-top: .6rem; font-size: 1.25rem; font-weight: 500; color: var(--azul); }
+.intro { max-width: 36rem; margin-top: 1.75rem; font-size: 1.1875rem; text-wrap: pretty; }
+.enlaces { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1.5rem; list-style: none; }
+
+.caso { padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--cielo); border-radius: 4px; }
+.caso h2 { font-size: clamp(1.5rem, 3.5vw, 1.875rem); }
+.caso p { max-width: 40rem; margin-top: .75rem; }
+table { width: 100%; margin-top: 1.75rem; border-collapse: collapse; text-align: left; }
+th, table td { padding: .7rem 1rem .7rem 0; vertical-align: top; }
+thead th { font-weight: 650; color: var(--marino); }
+tbody tr { border-top: 1px solid #bfd3e2; }
+tbody th { width: 10.5rem; font-weight: 400; color: var(--apagado); }
+tbody td { width: 40%; }
+tbody td:last-child { font-weight: 600; color: var(--marino); }
+
+.fila { display: grid; grid-template-columns: var(--lateral) 1fr; gap: 1.25rem 2.5rem; padding: 3rem 0; }
+.fila + .fila { border-top: 1px solid var(--linea); }
+article + article { margin-top: 2rem; }
+.fecha { color: var(--apagado); }
+article ul { margin-top: .6rem; padding-left: 1.1rem; }
+article li + li { margin-top: .35rem; }
+li::marker { color: var(--azul); }
+dl > div { display: grid; grid-template-columns: 12rem 1fr; gap: 0 1.5rem; }
+dl > div + div { margin-top: .8rem; }
+dt { font-weight: 600; }
+
+footer { padding: 2.5rem 0 4rem; border-top: 1px solid var(--linea); font-size: 1.1875rem; }
+
+@media (max-width: 46rem) {
+  .fila { grid-template-columns: 1fr; padding: 2.25rem 0; }
+  dl > div { grid-template-columns: 1fr; }
+  tbody th { width: 5.5rem; }
+  th, table td { padding-right: .5rem; font-size: .9375rem; }
+  .caso { padding: 1.5rem 1.125rem; }
+}
+
+@media print {
+  body { font-size: 10.5pt; max-width: none; }
+  .portada, .fila { padding: 1.25rem 0; }
+}
